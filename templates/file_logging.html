@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Operation Log</title>
+</head>
+<body>
+  <h2>Recent File Operations</h2>
+
+  {% if logs %}
+    <ul>
+      {% for entry in logs %}
+        <li>{{ entry }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No operations logged yet.</p>
+  {% endif %}
+
+  <hr>
+  <a href="/dashboard"><button>Back to Dashboard</button></a>
+</body>
+</html>

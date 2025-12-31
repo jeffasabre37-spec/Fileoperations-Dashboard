@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Renamer Dashboard</title>
+</head>
+<body>
+  <h2>Upload Files to Rename</h2>
+  <form action="/rename" method="post" enctype="multipart/form-data">
+    <input type="file" name="files" multiple required><br><br>
+
+    <label>Prefix:</label>
+    <input type="text" name="prefix" value="renamed_"><br><br>
+
+    <label><input type="checkbox" name="replace_spaces" value="true" checked> Replace spaces</label><br>
+    <label><input type="checkbox" name="lowercase" value="true" checked> Lowercase</label><br>
+    <label><input type="checkbox" name="smart_prefix" value="true"> Use smart prefix rules</label><br><br>
+
+    <button type="submit">Rename Files</button>
+  </form>
+
+  {% if renamed_files %}
+    <h3>Renamed Files:</h3>
+    <ul>
+      {% for file in renamed_files %}
+        <li><a href="/download/{{ file }}">{{ file }}</a></li>
+      {% endfor %}
+    </ul>
+    <a href="/download_zip"><button>Download All as ZIP</button></a>
+  {% endif %}
+
+  <hr>
+  <a href="/compress"><button>Compress Files</button></a>
+  <a href="/extract"><button>Extract ZIP</button></a>
+  <a href="/convert"><button>Convert Text/CSV</button></a>
+  <a href="/convert_media"><button>Convert Image/Audio</button></a>
+  <a href="/download_zip"><button>Download All as ZIP</button></a>
+  <a href="/logout"><button>Logout</button></a>
+</body>
+</html>

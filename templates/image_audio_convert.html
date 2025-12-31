@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Convert Image/Audio</title>
+</head>
+<body>
+  <h2>Convert Media Files</h2>
+  <form action="/convert_media" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*,audio/*" required><br><br>
+
+    <label>Target Format:</label>
+    <select name="target_format">
+      <option value="jpg">JPG</option>
+      <option value="png">PNG</option>
+      <option value="mp3">MP3</option>
+      <option value="wav">WAV</option>
+    </select><br><br>
+
+    <button type="submit">Convert</button>
+  </form>
+
+  {% if converted_filename %}
+    <h3>Converted File:</h3>
+    <a href="/download/{{ converted_filename }}">{{ converted_filename }}</a>
+  {% endif %}
+
+  <hr>
+  <a href="/dashboard"><button>Back to Dashboard</button></a>
+</body>
+</html>

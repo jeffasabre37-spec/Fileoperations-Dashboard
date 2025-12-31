@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compress Files</title>
+</head>
+<body>
+  <h2>Compress Files into ZIP</h2>
+  <form action="/compress_files" method="post" enctype="multipart/form-data">
+    <input type="file" name="files" multiple required><br><br>
+    <button type="submit">Compress and Download ZIP</button>
+  </form>
+
+  <hr>
+  <a href="/dashboard"><button>Back to Dashboard</button></a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deployment Info</title>
+</head>
+<body>
+  <h2>Deployment Instructions</h2>
+
+  <p>This dashboard is currently running on a temporary Cloudflare tunnel.</p>
+
+  <p>To set up a permanent deployment:</p>
+  <ul>
+    <li>Run <code>cloudflared login</code> and connect to your Cloudflare account</li>
+    <li>Create a named tunnel: <code>cloudflared tunnel create mydashboard</code></li>
+    <li>Set up a config file at <code>~/.cloudflared/config.yml</code></li>
+    <li>Add a CNAME record in your Cloudflare DNS to point to the tunnel</li>
+    <li>Run the tunnel: <code>cloudflared tunnel run mydashboard</code></li>
+  </ul>
+
+  <p>For production hosting, consider:</p>
+  <ul>
+    <li><strong>Render</strong> – simple Flask deployment</li>
+    <li><strong>Railway</strong> – fast CI/CD for Python apps</li>
+    <li><strong>Fly.io</strong> 

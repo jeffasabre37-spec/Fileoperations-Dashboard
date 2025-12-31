@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Convert Text/CSV</title>
+</head>
+<body>
+  <h2>Convert Between .txt and .csv</h2>
+  <form action="/convert_file" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".txt,.csv" required><br><br>
+    <button type="submit">Convert</button>
+  </form>
+
+  {% if converted_filename %}
+    <h3>Converted File:</h3>
+    <a href="/download/{{ converted_filename }}">{{ converted_filename }}</a>
+  {% endif %}
+
+  <hr>
+  <a href="/dashboard"><button>Back to Dashboard</button></a>
+</body>
+</html>
